@@ -1,7 +1,12 @@
+> [!IMPORTANT]
+> Discord WAP is no longer actively developed. While it will still continue to function, we suggest trying out Discofi ([J2ME](https://github.com/gtrxAC/Discofi), [Android](https://github.com/gtrxAC/Discofi-Android)) on supported devices for a safer experience.
+>
+> Using a public instance of Discord WAP may cause your account to get temporarily restricted, so it is highly recommended to host your own instance.
+>
+> For a more actively maintained fork, see https://github.com/powerCord1/discord-wap
+
 # Discord WAP
 Discord proxy client for old mobile browsers with Wireless Application Protocol 1.x or HTML support.
-
-Also see [Discord J2ME](https://github.com/gtrxAC/discord-j2me), a client for devices with Java ME (MIDP) application support.
 
 ## Status
 ### Working
