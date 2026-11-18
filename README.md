@@ -13,14 +13,13 @@ Discord proxy client for old mobile browsers with Wireless Application Protocol 
 * Server, channel, and DM lists
   * Note: due to page size limitations, only the most recently used channels are shown (WML version)
 * Message sending
+* File attachment uploads (up to 20MB)
 * Replying with ping on or off
+* Message options (editing, deleting, SMS sharing, opening links)
 * Message history with pagination
-* Settings (e.g. message load count)
+* Settings (e.g. message load count, themes)
 * Message timestamps
-* Attachments and profile pictures (HTML "touch" layout only)
-### Planned
-* File uploads
-* Message editing and deleting
+* Attachments and profile pictures (HTML "touch" and "standard" layouts)
 ### Not implemented
 * Threads
 * Emojis
@@ -48,5 +47,5 @@ Steps:
 2. Clone this repository.
 3. Copy `.env.example` to `.env`.
 4. Edit the variables inside the `.env` file as you see fit.
-4. Open a terminal in the folder of the cloned repository.
-5. Run `npm i` and `node .`
+5. Open a terminal in the folder of the cloned repository.
+6. Run `npm i` and `node .`

@@ -60,7 +60,7 @@
                     <% } %>
                     <% if (m.content) { %>
                         <div>
-                            <a class="hidelink" href="<%= gpath %>/<%= id %>/reply/<%= m.id %>?recname=<%= encodeURIComponent(m.author.name) %><%= tokenParam.replace('?', '&') %>">
+                            <a class="hidelink" href="<%= gpath %>/<%= id %>/m/<%= m.id %><%= tokenParam %>">
                                 <%- fit(m.content) %>
                             </a>
                             <% if (m.edited) { %>
@@ -68,10 +68,48 @@
                             <% } %>
                         </div>
                     <% } %>
-                    <% if (m.attachments) { %>
-                        <% m.attachments.forEach(att => { %>
-                            <div><a href="<%= att.url %>"><%- fit(att.filename) %></a></div>
+                    <% if (m.embeds) { %>
+                        <% m.embeds.forEach(emb => { %>
+                            <div class="embed" style="border-left-color: <%= emb.color %>;">
+                                <% if (emb.authorName) { %>
+                                    <div class="embedauthor"><%- fit(emb.authorName) %></div>
+                                <% } %>
+                                <% if (emb.title) { %>
+                                    <div class="embedtitle"><%- fit(emb.title) %></div>
+                                <% } %>
+                                <% if (emb.description) { %>
+                                    <div><%- fit(emb.description) %></div>
+                                <% } %>
+                                <% if (emb.fields && emb.fields.length) { %>
+                                    <% emb.fields.forEach(f => { %>
+                                        <div><strong><%- fit(f.name) %>:</strong> <%- fit(f.value) %></div>
+                                    <% }) %>
+                                <% } %>
+                                <% if (emb.footerText) { %>
+                                    <div class="embedfooter"><%- fit(emb.footerText) %></div>
+                                <% } %>
+                            </div>
                         <% }) %>
+                    <% } %>
+                    <% if (theme.showAttachments && m.attachments) { %>
+                        <% m.attachments.forEach(att => { %>
+                            <div>
+                                <% if (att.isImage) { %>
+                                    <a href="<%= gpath %>/<%= id %>/m/<%= m.id %><%= tokenParam %>"><img class="attachment-img" src="<%= att.url %>" alt="<%- fit(att.filename) %>"></a>
+                                <% } else { %>
+                                    <a href="<%= att.url %>"><%- fit(att.filename) %></a>
+                                <% } %>
+                            </div>
+                        <% }) %>
+                    <% } %>
+                    <% if (m.reactions && m.reactions.length) { %>
+                        <div class="reactions">
+                            <% m.reactions.forEach(r => { %>
+                                <a href="<%= gpath %>/<%= id %>/m/<%= m.id %>/react/<%= r.apiStr %>?action=<%= r.me ? 'remove' : 'add' %><%= tokenParam.replace('?', '&') %>" class="reaction <%= r.me ? 'reaction-me' : '' %>">
+                                    <%- r.display %><span class="<%= r.me ? 'reaction-count-me' : 'reaction-count' %>"><%= r.count %></span>
+                                </a>
+                            <% }) %>
+                        </div>
                     <% } %>
                 </td>
             </tr>

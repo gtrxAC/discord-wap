@@ -36,17 +36,45 @@
         <% messages.forEach(m => { %>
             <p>
                 <anchor>
-                    <go href="#reply">
-                        <setvar name="message" value=""/>
-                        <setvar name="rec" value="<%= m.id %>"/>
-                        <setvar name="recname" value="<%= m.author.name %>"/>
+                    <go method="get" href="<%= gpath %>/<%= id %>/m/<%= m.id %>">
+                        <postfield name="token" value="$(token)"/>
                     </go>
                     <%- oneLine(m.authorLine) %>
                 </anchor>
             </p>
             <p>
                 <%- m.referenced_message ? (`to ${oneLine(m.referenced_message.author.name, 4)}:<br/>`) : '' %>
-                <%- sanitize(m.content) %>
+                <% if (m.content) { %>
+                    <%- sanitize(m.content) %>
+                <% } %>
+                <% if (m.embeds) { %>
+                    <% m.embeds.forEach(emb => { %>
+                        <% if (m.content) { %><br/><% } %>
+                        <% if (emb.title) { %>
+                            <b><%- sanitize(emb.title) %></b><br/>
+                        <% } %>
+                        <% if (emb.description) { %>
+                            <%- sanitize(emb.description) %><br/>
+                        <% } %>
+                        <% if (emb.fields && emb.fields.length) { %>
+                            <% emb.fields.forEach(f => { %>
+                                <b><%- sanitize(f.name) %>:</b> <%- sanitize(f.value) %><br/>
+                            <% }) %>
+                        <% } %>
+                    <% }) %>
+                <% } %>
+                <% if (m.reactions && m.reactions.length) { %>
+                    <br/>
+                    <% m.reactions.forEach(r => { %>
+                        <anchor>
+                            <go method="get" href="<%= gpath %>/<%= id %>/m/<%= m.id %>/react/<%= r.apiStr %>?action=<%= r.me ? 'remove' : 'add' %>">
+                                <postfield name="token" value="$(token)"/>
+                                <postfield name="action" value="<%= r.me ? 'remove' : 'add' %>"/>
+                            </go>
+                            [<%- sanitize(r.display) %> <%= r.count %>]
+                        </anchor>
+                    <% }) %>
+                <% } %>
             </p>
         <% }) %>
 

@@ -10,15 +10,24 @@
     </div>
 
     <div class="sb">Reply to <%- fit(recname) %></div>
-    <form action="<%= gpath %>/<%= id %>/send" method="post">
+    <form action="<%= gpath %>/<%= id %>/send" method="post" enctype="multipart/form-data">
         <input type="hidden" name="t" value="<%= compressedToken %>">
+        <% if (locals.gid) { %><input type="hidden" name="gid" value="<%= gid %>"><% } %>
+        <input type="hidden" name="id" value="<%= id %>">
         <input type="hidden" name="recipient" value="<%= rec %>"/>
-        <div><textarea name="text" id="text" rows="5" maxlength="2000"></textarea></div>
+        <div><textarea name="text" id="text" rows="5" maxlength="2000"><%= locals.text || '' %></textarea></div>
         <div>
-            <input type="checkbox" name="ping" id="ping" value="1">
+            <label for="file">Attach file (max 20MB):</label>
+            <input type="file" name="file" id="file">
+        </div>
+        <div>
+            <input type="checkbox" name="ping" id="ping" value="1" <%= (locals.ping === '0' || locals.ping === 0) ? '' : 'checked' %>>
             <label for="ping">Mention author</label>
         </div>
-        <div><input type="submit" value="Send"></div>
+        <div>
+            <input type="submit" value="Send">
+            <input type="submit" name="mention" value="Insert mention">
+        </div>
     </form>
 </body>
 </html>
